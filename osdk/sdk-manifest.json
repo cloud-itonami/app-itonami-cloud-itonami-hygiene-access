@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-hygiene--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiHygieneAccess",
+  "ontologySha256": "8c4c953579c7bbf5dd1c51add9c68c00e3526b1b00bc2d0cc9546539087a791e",
+  "ontologyMetadataSha256": "8ad85f4b625893f4819c2f162d1784a6ae7ae285644436b09acde8f2b0f6de00",
+  "sdkTreeSha256": "97c7e3bebe843678047a10d463cca198a4ba653c7f1a17a27c939f9362a9bca4",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b93b716d0a85868ace148e2553aa90de7a26be7d983c68d0fe99e90c8ce7504c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "db6958cc6284908b47e449003200b430b6b3d3e2339f268c6cf39cee5415899d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c156be700c7074567307ebc378c8df09848434a00690381f3df156a83a80eae8"
+    },
+    {
+      "path": "sdk/ontology/actions/approveMarketEntryPlan.ts",
+      "sha256": "4d364046abdcdda2e4e741373cdd09051ab25c6d0907a124559907dbb38157f3"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchOutboundShipment.ts",
+      "sha256": "8bf22694e98ebf216aabbe92888e078f8942b7ce0fb0ea2b5f99632ebce874cc"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "2e45576e0a5603a4cd43cfffbce4d427bfe124b9f17512545e968c08741342a9"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentMaintenance.ts",
+      "sha256": "905a386875205577aee229ba0ed06064610c43ef81b5d8d99b2b97e9dbf9cc36"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRegulatoryDossier.ts",
+      "sha256": "25be35e445cdf848a7f276ec8aea5aa9fbf09ea86649a131b4bebb7ee8f68497"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f839fe10962479fe7c5a977cd77fef84520e0753a6fb9d82ce712eedae295681"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "76a8c26c234d74eeccaad3a4a6a146ca58e0826270a884aa2acbaca186c75657"
+    },
+    {
+      "path": "sdk/ontology/objects/ActiveIngredient.ts",
+      "sha256": "7442ab01baeccf002d6ce21e862797786003ffe2e30b0cf6ac9afc67bc672fb1"
+    },
+    {
+      "path": "sdk/ontology/objects/FillingLineEquipment.ts",
+      "sha256": "5e6b10feca76496bf36458aa0e229ad8bcb96b322e88c5aa4e9a7f14af45640c"
+    },
+    {
+      "path": "sdk/ontology/objects/FormulationBatch.ts",
+      "sha256": "494b29728d9ef2adaca4c69864a94f7823be4200a1a82aa081a118fb6f4a5fa3"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketEntryPlan.ts",
+      "sha256": "2470989cd422d98c0efe0c25335a846b380c056a09e57531bd28b106cc0a1d9f"
+    },
+    {
+      "path": "sdk/ontology/objects/OutboundShipment.ts",
+      "sha256": "4c6ce00e1db753189b0ec9f280aaa49bda6f49930aced2895c892d0ff997b743"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryDossier.ts",
+      "sha256": "6594175376a5a2326d73ba506392e492c3c8722cb85ab99b2f3e136a470ec7e2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-hygiene-access
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hygieneaccesscommercialization.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-hygiene-access")
+  (:iri-base "https://itonami.cloud/ns/hygiene-access-commercialization#")
+
+  (class :hygiene-access-commercialization/ActiveIngredient
+    (:extends [:kotoba/Resource])
+    (:implements [:hygiene-access-commercialization/DomainGovernedArtifact])
+    (:primary-key :hygiene-access-commercialization/entityId)
+    (:required [:hygiene-access-commercialization/entityId :hygiene-access-commercialization/ingredientCode :hygiene-access-commercialization/ingredientName :hygiene-access-commercialization/ingredientNameJa :hygiene-access-commercialization/purityPercent :hygiene-access-commercialization/hazardClass :hygiene-access-commercialization/isApproved])
+    (:invariant "The advisor must never directly execute chemical manufacturing or regulatory approvals; it only proposes actions governed by the Governor.")
+    (:meaning "Coordination and proposal layer that autonomously orchestrates the full commercialization chain from formulation to market entry."))
+
+  (class :hygiene-access-commercialization/FormulationBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:hygiene-access-commercialization/DomainGovernedArtifact])
+    (:primary-key :hygiene-access-commercialization/entityId)
+    (:required [:hygiene-access-commercialization/entityId :hygiene-access-commercialization/batchCode :hygiene-access-commercialization/productType :hygiene-access-commercialization/volumeLiters :hygiene-access-commercialization/concentrationPercent :hygiene-access-commercialization/producedAt :hygiene-access-commercialization/qualityPassed])
+    (:invariant "Every advisor proposal must pass through the Governor before any state transition; no proposal is auto-approved.")
+    (:meaning "Independent governance layer (langgraph-clj StateGraph) that validates, approves, or rejects advisor proposals against safety, regulatory, a"))
+
+  (class :hygiene-access-commercialization/RegulatoryDossier
+    (:extends [:kotoba/Resource])
+    (:implements [:hygiene-access-commercialization/DomainGovernedArtifact])
+    (:primary-key :hygiene-access-commercialization/entityId)
+    (:required [:hygiene-access-commercialization/entityId :hygiene-access-commercialization/jurisdictionCode :hygiene-access-commercialization/jurisdictionName :hygiene-access-commercialization/dossierStage :hygiene-access-commercialization/submissionDate :hygiene-access-commercialization/approvalDate :hygiene-access-commercialization/isApproved])
+    (:invariant "Ledger entries are append-only and never modified or deleted; each entry is cryptographically chained to its predecessor.")
+    (:meaning "Immutable, append-only ledger recording all advisor proposals, Governor decisions, and state transitions for full traceability."))
+
+  (class :hygiene-access-commercialization/FillingLineEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:hygiene-access-commercialization/DomainGovernedArtifact])
+    (:primary-key :hygiene-access-commercialization/entityId)
+    (:required [:hygiene-access-commercialization/entityId :hygiene-access-commercialization/equipmentCode :hygiene-access-commercialization/equipmentName :hygiene-access-commercialization/modbusAddress :hygiene-access-commercialization/lastMaintenanceAt :hygiene-access-commercialization/nextMaintenanceDue :hygiene-access-commercialization/isOperational])
+    (:invariant "Stage transitions must follow the defined DAG for each jurisdiction; no stage may be skipped or reversed without explicit Governor override.")
+    (:meaning "Delegates to the shared cloud-itonami-regulatory-tracker library to manage jurisdiction-specific approval pipelines and dossier stage transi"))
+
+  (class :hygiene-access-commercialization/OutboundShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:hygiene-access-commercialization/DomainGovernedArtifact])
+    (:primary-key :hygiene-access-commercialization/entityId)
+    (:required [:hygiene-access-commercialization/entityId :hygiene-access-commercialization/shipmentCode :hygiene-access-commercialization/destinationMarket :hygiene-access-commercialization/quantityUnits :hygiene-access-commercialization/shippedAt :hygiene-access-commercialization/deliveredAt :hygiene-access-commercialization/isRegulatoryCleared])
+    (:invariant "A market entry plan cannot be approved if the affordability index falls below the minimum threshold defined for the target market segment.")
+    (:meaning "Computes and validates BOP affordability indices for market entry plans against local income and sanitation-infrastructure benchmarks."))
+
+  (class :hygiene-access-commercialization/MarketEntryPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:hygiene-access-commercialization/DomainGovernedArtifact])
+    (:primary-key :hygiene-access-commercialization/entityId)
+    (:required [:hygiene-access-commercialization/entityId :hygiene-access-commercialization/marketCode :hygiene-access-commercialization/marketName :hygiene-access-commercialization/targetPricePerUnit :hygiene-access-commercialization/affordabilityIndex :hygiene-access-commercialization/claimSubstantiationStatus :hygiene-access-commercialization/launchDate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A go-to-market plan for a specific market, including pricing strategy, marketing claims, and BOP (base-of-the-pyramid) affordability targets."))
+
+  (relation :hygiene-access-commercialization/ingredientUsedInBatch
+    (:from :hygiene-access-commercialization/ActiveIngredient)
+    (:to :hygiene-access-commercialization/FormulationBatch)
+    (:foreign-key :hygiene-access-commercialization/entityId))
+
+  (relation :hygiene-access-commercialization/batchProducedOnEquipment
+    (:from :hygiene-access-commercialization/FormulationBatch)
+    (:to :hygiene-access-commercialization/FillingLineEquipment)
+    (:foreign-key :hygiene-access-commercialization/entityId))
+
+  (relation :hygiene-access-commercialization/batchShippedInShipment
+    (:from :hygiene-access-commercialization/FormulationBatch)
+    (:to :hygiene-access-commercialization/OutboundShipment)
+    (:foreign-key :hygiene-access-commercialization/entityId))
+
+  (relation :hygiene-access-commercialization/dossierCoversMarket
+    (:from :hygiene-access-commercialization/RegulatoryDossier)
+    (:to :hygiene-access-commercialization/MarketEntryPlan)
+    (:foreign-key :hygiene-access-commercialization/entityId))
+
+  (relation :hygiene-access-commercialization/marketPlanUsesIngredient
+    (:from :hygiene-access-commercialization/MarketEntryPlan)
+    (:to :hygiene-access-commercialization/ActiveIngredient)
+    (:foreign-key :hygiene-access-commercialization/entityId))
+
+  (action :hygiene-access-commercialization/flag-safety-concern
+    (:target :hygiene-access-commercialization/FormulationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a formulation batch for safety review by the Governor, recording the concern type and severity before any shipment can proceed."))
+
+  (action :hygiene-access-commercialization/schedule-equipment-maintenance
+    (:target :hygiene-access-commercialization/FillingLineEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a maintenance schedule entry for filling-line equipment, setting the next due date and assigning a maintenance window."))
+
+  (action :hygiene-access-commercialization/submit-regulatory-dossier
+    (:target :hygiene-access-commercialization/RegulatoryDossier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances a regulatory dossier to the next approval stage for a given jurisdiction, logging the submission timestamp and required evidence."))
+
+  (action :hygiene-access-commercialization/approve-market-entry-plan
+    (:target :hygiene-access-commercialization/MarketEntryPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a go-to-market plan after verifying pricing affordability, claim substantiation, and regulatory clearance for the target market."))
+
+  (action :hygiene-access-commercialization/dispatch-outbound-shipment
+    (:target :hygiene-access-commercialization/OutboundShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches an approved shipment to its destination market, verifying regulatory clearance, batch quality, and packaging design compliance."))
+
+)
