@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActiveIngredient } from './ActiveIngredient.js';
-import type { FillingLineEquipment } from './FillingLineEquipment.js';
-import type { OutboundShipment } from './OutboundShipment.js';
+import type { HygieneAccessSchemeEntry } from './HygieneAccessSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FormulationBatch {
+export namespace HygieneAccessReceipt {
   export type PropertyKeys =
-    | 'batchCode'
-    | 'concentrationPercent'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'producedAt'
-    | 'productType'
-    | 'qualityPassed'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'volumeLiters';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly producedBatches: FillingLineEquipment.ObjectSet;
-    readonly shipments: OutboundShipment.ObjectSet;
-    readonly sourceIngredient: $SingleLinkAccessor<ActiveIngredient>;
+    readonly schemeEntry: $SingleLinkAccessor<HygieneAccessSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConcentrationPercent'
-     */
-    readonly concentrationPercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +58,6 @@ export namespace FormulationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,21 +70,39 @@ export namespace FormulationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'ProducedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly producedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductType'
+     *   display name: 'ReceiptId'
      */
-    readonly productType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'QualityPassed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly qualityPassed: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,41 +118,41 @@ export namespace FormulationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'VolumeLiters'
+     *   display name: 'VerifiedAt'
      */
-    readonly volumeLiters: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FormulationBatch, FormulationBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<HygieneAccessReceipt, HygieneAccessReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FormulationBatch.Props = keyof FormulationBatch.Props,
-  > = $Osdk.Instance<FormulationBatch, OPTIONS, K>;
+    K extends keyof HygieneAccessReceipt.Props = keyof HygieneAccessReceipt.Props,
+  > = $Osdk.Instance<HygieneAccessReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FormulationBatch.Props = keyof FormulationBatch.Props,
+    K extends keyof HygieneAccessReceipt.Props = keyof HygieneAccessReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FormulationBatch extends $ObjectTypeDefinition {
+export interface HygieneAccessReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FormulationBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'HygieneAccessReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FormulationBatch.ObjectSet;
-    props: FormulationBatch.Props;
-    linksType: FormulationBatch.Links;
-    strictProps: FormulationBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FormulationBatch';
-    description: 'A production batch of a formulated hygiene/disinfectant product, linked to its source active ingredient and filling-line equipment.';
-    displayName: 'Formulation Batch';
+    objectSet: HygieneAccessReceipt.ObjectSet;
+    props: HygieneAccessReceipt.Props;
+    linksType: HygieneAccessReceipt.Links;
+    strictProps: HygieneAccessReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'HygieneAccessReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for HYGIENE-ACCESS.';
+    displayName: 'HYGIENE-ACCESS Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,24 @@ export interface FormulationBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedBatches: $ObjectMetadata.Link<FillingLineEquipment, true>;
-      shipments: $ObjectMetadata.Link<OutboundShipment, true>;
-      sourceIngredient: $ObjectMetadata.Link<ActiveIngredient, false>;
+      schemeEntry: $ObjectMetadata.Link<HygieneAccessSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConcentrationPercent'
-       */
-      concentrationPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +193,6 @@ export interface FormulationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,21 +205,39 @@ export interface FormulationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProducedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductType'
+       *   display name: 'ReceiptId'
        */
-      productType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityPassed'
+       *   display name: 'RepositoryAnchorId'
        */
-      qualityPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,25 +253,25 @@ export interface FormulationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VolumeLiters'
+       *   display name: 'VerifiedAt'
        */
-      volumeLiters: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FormulationBatch';
+    rid: 'ri.HygieneAccessReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FormulationBatch = {
+export const HygieneAccessReceipt = {
   type: 'object',
-  apiName: 'FormulationBatch',
+  apiName: 'HygieneAccessReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FormulationBatch',
+    rid: 'ri.HygieneAccessReceipt',
   },
-} satisfies FormulationBatch & { internalDoNotUseMetadata: { rid: string } } as FormulationBatch;
+} satisfies HygieneAccessReceipt & { internalDoNotUseMetadata: { rid: string } } as HygieneAccessReceipt;

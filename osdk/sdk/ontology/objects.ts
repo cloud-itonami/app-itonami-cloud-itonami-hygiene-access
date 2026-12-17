@@ -1,6 +1,6 @@
-export { ActiveIngredient } from './objects/ActiveIngredient.js';
-export { FillingLineEquipment } from './objects/FillingLineEquipment.js';
-export { FormulationBatch } from './objects/FormulationBatch.js';
-export { MarketEntryPlan } from './objects/MarketEntryPlan.js';
-export { OutboundShipment } from './objects/OutboundShipment.js';
-export { RegulatoryDossier } from './objects/RegulatoryDossier.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { HygieneAccessConceptNode } from './objects/HygieneAccessConceptNode.js';
+export { HygieneAccessCrosswalkEdge } from './objects/HygieneAccessCrosswalkEdge.js';
+export { HygieneAccessReceipt } from './objects/HygieneAccessReceipt.js';
+export { HygieneAccessSchemeEntry } from './objects/HygieneAccessSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

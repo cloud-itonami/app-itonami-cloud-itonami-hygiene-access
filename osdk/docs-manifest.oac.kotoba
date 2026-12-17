@@ -1,0 +1,114 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-hygiene-access
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.hygieneaccess.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-hygiene-access")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 17)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1143)
+    (:md/sha256 "858f6f3d55769b11b95088f6f5e177fde4dd3c45cbed7040e20398a6fd2be24f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 766)
+    (:md/sha256 "7913b762cead6c23685c1b909c7f5c991e3d66b3afc3ce55596ab601fd476a6f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 1488)
+    (:md/sha256 "0edad9fd727b8db36093c1103549f74e118a2bc0505c154b682b23de1617e6c2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 2357)
+    (:md/sha256 "829898e66db1e8ca60605214d3691f5249a4a81fdc8f4c12d5a5219cda269dbf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 30585)
+    (:md/sha256 "6f4a27df5dfe7e5618f2a376374b1963272405df7659f9f6aac3395285bce298"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2102)
+    (:md/sha256 "ff6d1fa23e3f20d67b004cc5fb33d88e8822c2be27b962a12f8649d04b064a63"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 16431)
+    (:md/sha256 "f185da43f899c692fdc19a8d65ac463f11d8b3c1324ce9b716eaa204f83adf92"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/adr/0002-gmp-and-regulatory-dossiers.md")
+    (:md/role :adr)
+    (:md/bytes 11276)
+    (:md/sha256 "073b242314910e04247f3484a8d1eb0b11e165c1a5b2f30480483e50e8affd39"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/adr/0003-mes-regulatory-sales-extensions.md")
+    (:md/role :adr)
+    (:md/bytes 18877)
+    (:md/sha256 "95893aed20527062b814b53b5cb1222cc3b5b326cefa64f9cc27a7eba989f9c5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "docs/adr/0004-shared-infrastructure-rewire.md")
+    (:md/role :adr)
+    (:md/bytes 15391)
+    (:md/sha256 "d44e30f4c3cc2e06bc50f887c67fbf05e4aa92d68b5310baa5a55fd9cfac9bb8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "docs/adr/0005-closed-loop-control-simulation.md")
+    (:md/role :adr)
+    (:md/bytes 12728)
+    (:md/sha256 "3272c55dcf8be47f8bd1647fe269c8bd1dd0cd2dd474d7eb76e70f1d272ef415"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "docs/adr/0006-modbus-observability-demo.md")
+    (:md/role :adr)
+    (:md/bytes 11128)
+    (:md/sha256 "6d411d1c558b29878893ee3c24b44a0bdcd3a2545da0038671e776cabf6ec257"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 1933)
+    (:md/sha256 "d79029691db24c5811617a8a0e311a0eee904fce6d46aaea56020af95f88b78a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "docs/regulatory/README.md")
+    (:md/role :readme)
+    (:md/bytes 5907)
+    (:md/sha256 "438313ce2d713956ed793b164b0ce1de19e5de1ea13d99d0f5df4d4be6015f16"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/regulatory/asean-cosmetic-dossier.md")
+    (:md/role :doc)
+    (:md/bytes 9766)
+    (:md/sha256 "b8254d1ebec415ebaff61a7edea3ca2dddbd48055ad1c8c659c3749316df4b16"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "docs/regulatory/gcc-gso-dossier.md")
+    (:md/role :doc)
+    (:md/bytes 8495)
+    (:md/sha256 "3ac6163fac6e0b5a7541122575e1dc0f05c931d67929e9267bcf404fdbed3cac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "docs/regulatory/india-cdsco-dossier.md")
+    (:md/role :doc)
+    (:md/bytes 11963)
+    (:md/sha256 "76a389ed69536aeac20802870338fb3674a9624f71db7816324655fa179ce606"))
+
+)
