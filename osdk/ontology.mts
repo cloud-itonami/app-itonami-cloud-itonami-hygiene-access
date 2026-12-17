@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,331 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-hygiene-access under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objActiveIngredient = defineObject({
-  apiName: "ActiveIngredient",
-  displayName: "Active Ingredient",
-  pluralDisplayName: "Active Ingredients",
-  description: "A chemical active ingredient tracked for commercialization, such as sodium hypochlorite (NaOCl) or isopropylmethyphenol (IPMP).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objHygieneAccessSchemeEntry = defineObject({
+  apiName: "HygieneAccessSchemeEntry",
+  displayName: "HYGIENE-ACCESS Scheme Entry",
+  pluralDisplayName: "HYGIENE-ACCESS Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (HYGIENE-ACCESS).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    ingredientCode: str(),
-    ingredientName: str(),
-    ingredientNameJa: str(),
-    purityPercent: dbl(),
-    hazardClass: str(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objFormulationBatch = defineObject({
-  apiName: "FormulationBatch",
-  displayName: "Formulation Batch",
-  pluralDisplayName: "Formulation Batchs",
-  description: "A production batch of a formulated hygiene/disinfectant product, linked to its source active ingredient and filling-line equipment.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objHygieneAccessConceptNode = defineObject({
+  apiName: "HygieneAccessConceptNode",
+  displayName: "HYGIENE-ACCESS Concept Node",
+  pluralDisplayName: "HYGIENE-ACCESS Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    batchCode: str(),
-    productType: str(),
-    volumeLiters: dbl(),
-    concentrationPercent: dbl(),
-    producedAt: ts(),
-    qualityPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRegulatoryDossier = defineObject({
-  apiName: "RegulatoryDossier",
-  displayName: "Regulatory Dossier",
-  pluralDisplayName: "Regulatory Dossiers",
-  description: "A regulatory submission dossier for a specific market jurisdiction, tracking approval stages and compliance evidence.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objHygieneAccessCrosswalkEdge = defineObject({
+  apiName: "HygieneAccessCrosswalkEdge",
+  displayName: "HYGIENE-ACCESS Crosswalk Edge",
+  pluralDisplayName: "HYGIENE-ACCESS Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting HYGIENE-ACCESS concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    jurisdictionCode: str(),
-    jurisdictionName: str(),
-    dossierStage: str(),
-    submissionDate: ts(),
-    approvalDate: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objFillingLineEquipment = defineObject({
-  apiName: "FillingLineEquipment",
-  displayName: "Filling Line Equipment",
-  pluralDisplayName: "Filling Line Equipments",
-  description: "Physical filling-line or packaging equipment used in production, with maintenance scheduling and Modbus observability data.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objHygieneAccessReceipt = defineObject({
+  apiName: "HygieneAccessReceipt",
+  displayName: "HYGIENE-ACCESS Yataverse Receipt",
+  pluralDisplayName: "HYGIENE-ACCESS Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for HYGIENE-ACCESS.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    equipmentCode: str(),
-    equipmentName: str(),
-    modbusAddress: str(),
-    lastMaintenanceAt: ts(),
-    nextMaintenanceDue: ts(),
-    isOperational: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objOutboundShipment = defineObject({
-  apiName: "OutboundShipment",
-  displayName: "Outbound Shipment",
-  pluralDisplayName: "Outbound Shipments",
-  description: "A shipment of formulated hygiene products to a target market, coordinating logistics, packaging, and regulatory clearance.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    shipmentCode: str(),
-    destinationMarket: str(),
-    quantityUnits: int(),
-    shippedAt: ts(),
-    deliveredAt: ts(),
-    isRegulatoryCleared: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMarketEntryPlan = defineObject({
-  apiName: "MarketEntryPlan",
-  displayName: "Market Entry Plan",
-  pluralDisplayName: "Market Entry Plans",
-  description: "A go-to-market plan for a specific market, including pricing strategy, marketing claims, and BOP (base-of-the-pyramid) affordability targets.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    marketCode: str(),
-    marketName: str(),
-    targetPricePerUnit: dbl(),
-    affordabilityIndex: dbl(),
-    claimSubstantiationStatus: str(),
-    launchDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkIngredientUsedInBatch = defineLink({
-  apiName: "ingredientUsedInBatch",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objActiveIngredient,
+    object: objHygieneAccessSchemeEntry,
     metadata: {
-      apiName: "batchesProduced",
-      displayName: "batchesProduced",
-      pluralDisplayName: "batchesProduced",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFormulationBatch,
+    object: objHygieneAccessConceptNode,
     metadata: {
-      apiName: "sourceIngredient",
-      displayName: "sourceIngredient",
-      pluralDisplayName: "sourceIngredient",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkBatchProducedOnEquipment = defineLink({
-  apiName: "batchProducedOnEquipment",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objFormulationBatch,
+    object: objHygieneAccessConceptNode,
     metadata: {
-      apiName: "producedBatches",
-      displayName: "producedBatches",
-      pluralDisplayName: "producedBatches",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFillingLineEquipment,
+    object: objHygieneAccessCrosswalkEdge,
     metadata: {
-      apiName: "productionEquipment",
-      displayName: "productionEquipment",
-      pluralDisplayName: "productionEquipment",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkBatchShippedInShipment = defineLink({
-  apiName: "batchShippedInShipment",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objFormulationBatch,
+    object: objHygieneAccessSchemeEntry,
     metadata: {
-      apiName: "shipments",
-      displayName: "shipments",
-      pluralDisplayName: "shipments",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objOutboundShipment,
+    object: objHygieneAccessReceipt,
     metadata: {
-      apiName: "sourceBatch",
-      displayName: "sourceBatch",
-      pluralDisplayName: "sourceBatch",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkDossierCoversMarket = defineLink({
-  apiName: "dossierCoversMarket",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hygieneAccessToRepositoryAnchor",
   one: {
-    object: objRegulatoryDossier,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "coveredMarkets",
-      displayName: "coveredMarkets",
-      pluralDisplayName: "coveredMarkets",
+      apiName: "hygieneAccessGovernedRecords",
+      displayName: "hygieneAccessGovernedRecords",
+      pluralDisplayName: "hygieneAccessGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMarketEntryPlan,
+    object: objHygieneAccessSchemeEntry,
     metadata: {
-      apiName: "supportingDossier",
-      displayName: "supportingDossier",
-      pluralDisplayName: "supportingDossier",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkMarketPlanUsesIngredient = defineLink({
-  apiName: "marketPlanUsesIngredient",
+export const linkToCanonicalParent = defineLink({
+  apiName: "hygieneAccessToCanonicalParent",
   one: {
-    object: objMarketEntryPlan,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "plannedIngredients",
-      displayName: "plannedIngredients",
-      pluralDisplayName: "plannedIngredients",
+      apiName: "hygieneAccessSchemeItems",
+      displayName: "hygieneAccessSchemeItems",
+      pluralDisplayName: "hygieneAccessSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objActiveIngredient,
+    object: objHygieneAccessSchemeEntry,
     metadata: {
-      apiName: "referencedByMarkets",
-      displayName: "referencedByMarkets",
-      pluralDisplayName: "referencedByMarkets",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionFlagSafetyConcern = defineCreateObjectAction({
-  objectType: objFormulationBatch,
-  apiName: "flag-safety-concern",
-  displayName: "Flag Safety Concern",
-  description: "Flags a formulation batch for safety review by the Governor, recording the concern type and severity before any shipment can proceed.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objHygieneAccessSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm HYGIENE-ACCESS scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    batchCode: reqStr(),
-    productType: reqStr(),
-    volumeLiters: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,17 +363,17 @@ export const actionFlagSafetyConcern = defineCreateObjectAction({
   },
 });
 
-export const actionScheduleEquipmentMaintenance = defineCreateObjectAction({
-  objectType: objFillingLineEquipment,
-  apiName: "schedule-equipment-maintenance",
-  displayName: "Schedule Equipment Maintenance",
-  description: "Creates or updates a maintenance schedule entry for filling-line equipment, setting the next due date and assigning a maintenance window.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objHygieneAccessConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a HYGIENE-ACCESS concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    equipmentCode: reqStr(),
-    equipmentName: reqStr(),
-    modbusAddress: reqStr(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,55 +382,17 @@ export const actionScheduleEquipmentMaintenance = defineCreateObjectAction({
   },
 });
 
-export const actionSubmitRegulatoryDossier = defineCreateObjectAction({
-  objectType: objRegulatoryDossier,
-  apiName: "submit-regulatory-dossier",
-  displayName: "Submit Regulatory Dossier",
-  description: "Advances a regulatory dossier to the next approval stage for a given jurisdiction, logging the submission timestamp and required evidence.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objHygieneAccessCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from HYGIENE-ACCESS.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    jurisdictionCode: reqStr(),
-    jurisdictionName: reqStr(),
-    dossierStage: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionApproveMarketEntryPlan = defineCreateObjectAction({
-  objectType: objMarketEntryPlan,
-  apiName: "approve-market-entry-plan",
-  displayName: "Approve Market Entry Plan",
-  description: "Approves a go-to-market plan after verifying pricing affordability, claim substantiation, and regulatory clearance for the target market.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    marketCode: reqStr(),
-    marketName: reqStr(),
-    targetPricePerUnit: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDispatchOutboundShipment = defineCreateObjectAction({
-  objectType: objOutboundShipment,
-  apiName: "dispatch-outbound-shipment",
-  displayName: "Dispatch Outbound Shipment",
-  description: "Dispatches an approved shipment to its destination market, verifying regulatory clearance, batch quality, and packaging design compliance.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    shipmentCode: reqStr(),
-    destinationMarket: reqStr(),
-    quantityUnits: reqInt(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

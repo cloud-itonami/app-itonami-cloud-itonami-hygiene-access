@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryDossier } from './RegulatoryDossier.js';
-import type { ActiveIngredient } from './ActiveIngredient.js';
+import type { HygieneAccessConceptNode } from './HygieneAccessConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketEntryPlan {
+export namespace HygieneAccessCrosswalkEdge {
   export type PropertyKeys =
-    | 'affordabilityIndex'
-    | 'claimSubstantiationStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'launchDate'
-    | 'marketCode'
-    | 'marketName'
-    | 'targetPricePerUnit'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly plannedIngredients: ActiveIngredient.ObjectSet;
-    readonly supportingDossier: $SingleLinkAccessor<RegulatoryDossier>;
+    readonly sourceConcept: $SingleLinkAccessor<HygieneAccessConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffordabilityIndex'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affordabilityIndex: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimSubstantiationStatus'
+     *   display name: 'ConceptNodeId'
      */
-    readonly claimSubstantiationStatus: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +58,15 @@ export namespace MarketEntryPlan {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace MarketEntryPlan {
     /**
      *   property status: active
      *
-     *   display name: 'LaunchDate'
+     *   display name: 'MappingRelation'
      */
-    readonly launchDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MarketCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly marketCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MarketName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly marketName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetPricePerUnit'
+     *   display name: 'TargetConceptCode'
      */
-    readonly targetPricePerUnit: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace MarketEntryPlan {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketEntryPlan, MarketEntryPlan.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<HygieneAccessCrosswalkEdge, HygieneAccessCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryPlan.Props = keyof MarketEntryPlan.Props,
-  > = $Osdk.Instance<MarketEntryPlan, OPTIONS, K>;
+    K extends keyof HygieneAccessCrosswalkEdge.Props = keyof HygieneAccessCrosswalkEdge.Props,
+  > = $Osdk.Instance<HygieneAccessCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryPlan.Props = keyof MarketEntryPlan.Props,
+    K extends keyof HygieneAccessCrosswalkEdge.Props = keyof HygieneAccessCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketEntryPlan extends $ObjectTypeDefinition {
+export interface HygieneAccessCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketEntryPlan';
-  primaryKeyApiName: 'entityId';
+  apiName: 'HygieneAccessCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketEntryPlan.ObjectSet;
-    props: MarketEntryPlan.Props;
-    linksType: MarketEntryPlan.Links;
-    strictProps: MarketEntryPlan.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MarketEntryPlan';
-    description: 'A go-to-market plan for a specific market, including pricing strategy, marketing claims, and BOP (base-of-the-pyramid) affordability targets.';
-    displayName: 'Market Entry Plan';
+    objectSet: HygieneAccessCrosswalkEdge.ObjectSet;
+    props: HygieneAccessCrosswalkEdge.Props;
+    linksType: HygieneAccessCrosswalkEdge.Links;
+    strictProps: HygieneAccessCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'HygieneAccessCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting HYGIENE-ACCESS concepts to external registries.';
+    displayName: 'HYGIENE-ACCESS Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface MarketEntryPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      plannedIngredients: $ObjectMetadata.Link<ActiveIngredient, true>;
-      supportingDossier: $ObjectMetadata.Link<RegulatoryDossier, false>;
+      sourceConcept: $ObjectMetadata.Link<HygieneAccessConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffordabilityIndex'
+       *   display name: 'CanonicalTargetId'
        */
-      affordabilityIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimSubstantiationStatus'
+       *   display name: 'ConceptNodeId'
        */
-      claimSubstantiationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +193,15 @@ export interface MarketEntryPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface MarketEntryPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LaunchDate'
+       *   display name: 'MappingRelation'
        */
-      launchDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MarketCode'
+       *   display name: 'OntologyVerificationState'
        */
-      marketCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MarketName'
+       *   display name: 'RepositoryAnchorId'
        */
-      marketName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetPricePerUnit'
+       *   display name: 'TargetConceptCode'
        */
-      targetPricePerUnit: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface MarketEntryPlan extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketEntryPlan';
+    rid: 'ri.HygieneAccessCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketEntryPlan = {
+export const HygieneAccessCrosswalkEdge = {
   type: 'object',
-  apiName: 'MarketEntryPlan',
+  apiName: 'HygieneAccessCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketEntryPlan',
+    rid: 'ri.HygieneAccessCrosswalkEdge',
   },
-} satisfies MarketEntryPlan & { internalDoNotUseMetadata: { rid: string } } as MarketEntryPlan;
+} satisfies HygieneAccessCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as HygieneAccessCrosswalkEdge;
